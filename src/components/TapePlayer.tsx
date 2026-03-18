@@ -1,5 +1,5 @@
 import { useRef, useCallback, useState } from 'react';
-import { useTapeEngine } from '../hooks/useTapeEngine';
+import { useTapeEngine, TAPE_PRESETS } from '../hooks/useTapeEngine';
 import './TapePlayer.css';
 
 function formatTime(seconds: number): string {
@@ -54,8 +54,9 @@ function Reel({ spinning }: { spinning: boolean }) {
 }
 
 export function TapePlayer() {
-  const { playerState, effects, loadFile, togglePlay, seek, setVolume, updateEffect } =
+  const { playerState, effects, effectsEnabled, loadFile, togglePlay, seek, setVolume, updateEffect, toggleEffects, applyPreset } =
     useTapeEngine();
+  const [selectedPreset, setSelectedPreset] = useState('type1');
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -219,9 +220,37 @@ export function TapePlayer() {
           </div>
         </div>
 
+        {/* Tape preset selector */}
+        <div className="preset-section">
+          <div className="preset-buttons">
+            {Object.entries(TAPE_PRESETS).map(([key, p]) => (
+              <button
+                key={key}
+                className={`preset-btn ${selectedPreset === key ? 'active' : ''}`}
+                onClick={() => {
+                  setSelectedPreset(key);
+                  applyPreset(key);
+                }}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+          <p className="preset-desc">{TAPE_PRESETS[selectedPreset]?.description}</p>
+        </div>
+
         {/* Effects panel */}
         <div className="effects-panel">
-          <div className="effects-title">▸ TAPE EFFECTS</div>
+          <div className="effects-title-row">
+            <span className="effects-title">▸ TAPE EFFECTS</span>
+            <button
+              className={`effects-toggle ${effectsEnabled ? 'on' : 'off'}`}
+              onClick={toggleEffects}
+              title={effectsEnabled ? 'エフェクトをオフ' : 'エフェクトをオン'}
+            >
+              {effectsEnabled ? 'ON' : 'OFF'}
+            </button>
+          </div>
           <EffectSlider
             label="HIGH CUT"
             value={effects.highCutFreq}
@@ -257,6 +286,24 @@ export function TapePlayer() {
             step={0.01}
             display={effects.noiseLevel.toFixed(2)}
             onChange={v => updateEffect('noiseLevel', v)}
+          />
+          <EffectSlider
+            label="WARMTH"
+            value={effects.warmth}
+            min={0}
+            max={1}
+            step={0.01}
+            display={effects.warmth.toFixed(2)}
+            onChange={v => updateEffect('warmth', v)}
+          />
+          <EffectSlider
+            label="PITCH"
+            value={effects.pitchRatio}
+            min={0.95}
+            max={1.05}
+            step={0.001}
+            display={effects.pitchRatio.toFixed(3)}
+            onChange={v => updateEffect('pitchRatio', v)}
           />
         </div>
 

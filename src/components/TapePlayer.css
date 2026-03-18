@@ -464,3 +464,90 @@
   color: #888;
   border-color: #3a3a3c;
 }
+
+.effects-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.effects-toggle {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  padding: 3px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: 1px solid;
+  transition: all 0.15s;
+}
+
+.effects-toggle.on {
+  color: #4caf50;
+  border-color: #4caf50;
+  background: rgba(76, 175, 80, 0.1);
+}
+
+.effects-toggle.off {
+  color: #555;
+  border-color: #333;
+  background: transparent;
+}
+
+.effects-toggle.off:hover {
+  color: #888;
+  border-color: #555;
+}
+
+
+
+.preset-section {
+  border-bottom: 1px solid #1a1a1c;
+  padding: 10px 16px 0;
+}
+
+.preset-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.preset-btn {
+  flex: 1;
+  white-space: nowrap;
+  min-width: 100px;
+  text-align: center;
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  padding: 6px 4px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: 1px solid #2a2a2c;
+  background: transparent;
+  color: #666;
+  transition: all 0.15s;
+}
+
+.preset-btn:hover {
+  color: #999;
+  border-color: #3a3a3c;
+}
+
+.preset-btn.active {
+  color: #c8a96e;
+  border-color: #c8a96e;
+  background: rgba(200, 169, 110, 0.08);
+}
+
+.preset-desc {
+  margin: 0;
+  padding: 6px 16px 10px;
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  line-height: 1.6;
+  color: #999;
+  letter-spacing: 0.03em;
+}
