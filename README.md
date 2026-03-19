@@ -1,73 +1,81 @@
-# React + TypeScript + Vite
+# 📼 Tape Player
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web Audio API を使ったカセットテープ風オーディオプレーヤー。  
+ブラウザ上でリアルなテープサウンドを再現します。
 
-Currently, two official plugins are available:
+## ✨ 特徴
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **テープエミュレーション DSP**
+  - ワウ・フラッター（Wow + Flutter 2系統 LFO）
+  - 非対称サチュレーション（偶数次倍音による磁気飽和感）
+  - ヒスノイズ（低速 LFO によるゲイン変調で自然な揺らぎ）
+  - ハイカットフィルター（テープ帯域の再現）
+  - ウォームネスフィルター（低中域 300Hz ブースト）
+  - ピッチシフト（テープモーターの速度偏差）
+  - アジマスずれ（LR 位相差によるステレオ劣化）
 
-## React Compiler
+- **テープ品質プリセット**
+  - **Type I 劣化品** — 使い込まれたノーマルテープ、こもった温かみ
+  - **Type I 標準** — ラジカセ・ウォークマン世代の定番
+  - **Type II Chrome** — 高バイアス、音楽録音の上位モデル
+  - **Type IV Metal** — カセット最高峰、クリアで広帯域
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **UI**
+  - カセットデッキ風デザイン（リール回転アニメーション付き）
+  - ドラッグ＆ドロップでファイル読み込み
+  - エフェクト ON/OFF スイッチ（原音との比較）
+  - 各パラメータのリアルタイム調整スライダー
 
-## Expanding the ESLint configuration
+## 🚀 セットアップ
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+```bash
+# クローン
+git clone https://github.com/TomXV/tape-player.git
+cd tape-player
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# 依存関係インストール
+bun install
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# 開発サーバー起動
+bun run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🛠️ テクノロジー
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- [React](https://react.dev/) 19
+- [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/)
+- [Bun](https://bun.sh/)
+- [Web Audio API](https://developer.mozilla.org/ja/docs/Web/API/Web_Audio_API)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 📁 構成
+
 ```
+src/
+├── hooks/
+│   └── useTapeEngine.ts    # DSP エンジン（Web Audio API）
+├── components/
+│   ├── TapePlayer.tsx      # プレーヤー UI
+│   └── TapePlayer.css      # スタイル
+├── App.tsx
+└── main.tsx
+```
+
+## 🎛️ パラメータ一覧
+
+| パラメータ | 説明 | 範囲 |
+|-----------|------|------|
+| HIGH CUT | 高域カットオフ周波数 | 3,000 – 20,000 Hz |
+| WOW/FLT | ワウ・フラッターの強さ | 0 – 1 |
+| SATUR. | サチュレーション（歪み） | 0 – 1 |
+| NOISE | ヒスノイズレベル | 0 – 1 |
+| WARMTH | 低中域の厚み | 0 – 1 |
+| PITCH | 再生ピッチ（モーター速度） | 0.950 – 1.050 |
+
+## 📝 ライセンス
+
+MIT
+
+## 👤 作者
+
+[TomXV](https://github.com/TomXV)
